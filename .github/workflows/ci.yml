@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # swift-tools-version 6.0 needs the Xcode that macos-15 ships; the app itself targets macOS 14.
+    runs-on: macos-15
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Report the toolchain
+        run: swift --version
+
+      - name: Check the Swift is formatted
+        run: swift format lint --strict --recursive Sources Tests Package.swift
+
+      - name: Test the pure rules
+        run: swift test
+
+      - name: Build the release configuration
+        run: swift build -c release
+
+      # No signing identity on a runner, so this is the ad-hoc branch: what can be checked here is
+      # that the bundle assembles and its signature verifies.
+      - name: Assemble the app
+        run: ./scripts/build.sh debug
+
+      - name: Verify the bundle
+        run: codesign --verify --strict --verbose=2 "build/Apoena Store.app"
+
+      # Without it, Finder, the Dock and System Settings show the blank generic app icon.
+      - name: Check the icon is in the bundle
+        run: |
+          app="build/Apoena Store.app"
+          [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIconFile' "$app/Contents/Info.plist")" = AppIcon ]
+          [ "$(head -c 4 "$app/Contents/Resources/AppIcon.icns")" = icns ]
