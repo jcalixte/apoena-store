@@ -11,6 +11,7 @@ struct RootView: View {
                 .navigationTitle("Apoena Store")
                 .navigationDestination(for: CatalogItem.ID.self) { id in
                     DetailView(id: id)
+                        .pageEntrance()
                         .background(Theme.background)
                 }
         }

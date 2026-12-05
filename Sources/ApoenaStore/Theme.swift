@@ -85,6 +85,27 @@ enum Motion {
     }
 }
 
+/// A pushed page settles in: a fade and a short rise, so the click reads as opening the card.
+/// Nothing travels under Reduce Motion; the fade stays. Going back is left instant: the list is
+/// already there, scrolled where the user left it.
+struct PageEntrance: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown = false
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(shown ? 1 : 0)
+            .offset(y: shown || reduceMotion ? 0 : 8)
+            .onAppear {
+                withAnimation(Motion.easeOut()) { shown = true }
+            }
+    }
+}
+
+extension View {
+    func pageEntrance() -> some View { modifier(PageEntrance()) }
+}
+
 /// A hairline separator at low opacity.
 struct Hairline: View {
     var body: some View {
