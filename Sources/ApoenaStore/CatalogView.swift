@@ -38,8 +38,7 @@ struct CatalogView: View {
             .padding(24)
             .frame(maxWidth: 1000)
             .frame(maxWidth: .infinity)
-            .animation(
-                Motion.animation(reduced: reduceMotion), value: model.catalog.updates.map(\.id))
+            .animation(Motion.layout(reduced: reduceMotion), value: model.catalog.updates.map(\.id))
         }
     }
 

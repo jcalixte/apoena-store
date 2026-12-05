@@ -3,7 +3,6 @@ import SwiftUI
 
 struct RootView: View {
     @Environment(StoreModel.self) private var model
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var path: [CatalogItem.ID] = []
 
     var body: some View {
@@ -36,7 +35,7 @@ struct RootView: View {
         }
         .frame(minWidth: 720, minHeight: 520)
         .tint(Theme.accent)
-        .animation(Motion.animation(reduced: reduceMotion), value: phaseKey)
+        .animation(Motion.fade(), value: phaseKey)
     }
 
     @ViewBuilder private var content: some View {

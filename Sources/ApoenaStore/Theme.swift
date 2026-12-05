@@ -54,13 +54,34 @@ extension View {
     func card(padding: CGFloat = 16) -> some View { modifier(CardStyle(padding: padding)) }
 }
 
-/// 150–220 ms ease-out, or nothing under Reduce Motion.
+/// One rhythm for every animation in the app: 150–200 ms, never longer.
 enum Motion {
     static let quick = 0.15
     static let standard = 0.2
 
+    /// Enter, exit, swap in place: a fast start, so the interface answers at once.
+    static func easeOut(_ duration: Double = standard) -> Animation {
+        .timingCurve(0.22, 1, 0.36, 1, duration: duration)
+    }
+
+    /// Something already on screen that moves or resizes.
+    static func easeInOut(_ duration: Double = standard) -> Animation {
+        .timingCurve(0.65, 0, 0.35, 1, duration: duration)
+    }
+
+    /// Hover and press feedback: nothing under Reduce Motion.
     static func animation(_ duration: Double = standard, reduced: Bool) -> Animation? {
-        reduced ? nil : .easeOut(duration: duration)
+        reduced ? nil : easeOut(duration)
+    }
+
+    /// Siblings opening or closing a gap: nothing under Reduce Motion.
+    static func layout(reduced: Bool) -> Animation? {
+        reduced ? nil : easeInOut()
+    }
+
+    /// A crossfade that explains a change of state. Nothing travels, so Reduce Motion keeps it.
+    static func fade(_ duration: Double = standard) -> Animation {
+        easeOut(duration)
     }
 }
 
