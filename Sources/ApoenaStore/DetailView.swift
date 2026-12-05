@@ -255,10 +255,12 @@ private struct DetailPage: View {
                 ForEach(item.formulaDependencies, id: \.self) { dependency in
                     needRow(symbol: "shippingbox", text: dependency)
                 }
-                Text("brew installs these along with it.")
-                    .font(.system(size: 12))
-                    .foregroundStyle(Theme.secondaryText)
-                    .padding(.top, 2)
+                if !item.formulaDependencies.isEmpty {
+                    Text("brew installs these along with it.")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Theme.secondaryText)
+                        .padding(.top, 2)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .card()
