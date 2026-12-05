@@ -76,6 +76,14 @@ struct StatePill: View {
             }
         }
         .fixedSize()
+        .animation(Motion.fade(Motion.quick), value: state)
+    }
+
+    private var state: String {
+        if model.busyItem == item.id { return "busy" }
+        if model.isQueued(item.id) { return "queued" }
+        if item.isOutdated { return "outdated" }
+        return item.isInstalled ? "installed" : "available"
     }
 }
 
