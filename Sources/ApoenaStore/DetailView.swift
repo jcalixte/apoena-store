@@ -44,7 +44,7 @@ private struct DetailPage: View {
                 }
                 if let caveats = item.caveats {
                     VStack(alignment: .leading, spacing: 10) {
-                        SectionTitle(text: "Before you install")
+                        SectionTitle(text: item.isInstalled ? "Setup notes" : "Before you install")
                         Text(caveats)
                             .font(.system(size: 13))
                             .foregroundStyle(Theme.text)
@@ -269,7 +269,9 @@ private struct DetailPage: View {
         Label {
             Text(text).foregroundStyle(Theme.text)
         } icon: {
-            Image(systemName: symbol).foregroundStyle(Theme.secondaryText)
+            Image(systemName: symbol)
+                .foregroundStyle(Theme.secondaryText)
+                .frame(width: 20)
         }
         .font(.system(size: 13))
     }

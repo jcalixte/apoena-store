@@ -68,12 +68,18 @@ struct ItemCard: View {
     let item: CatalogItem
 
     var body: some View {
-        HStack(alignment: .center, spacing: 14) {
+        HStack(alignment: .top, spacing: 14) {
             ItemIcon(item: item, size: 48)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(item.name)
-                    .font(Theme.title(15))
-                    .foregroundStyle(Theme.text)
+            VStack(alignment: .leading, spacing: 4) {
+                // The pill rides on the name line so the pitch below gets the card's full width.
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(item.name)
+                        .font(Theme.title(15))
+                        .foregroundStyle(Theme.text)
+                        .lineLimit(1)
+                    Spacer(minLength: 8)
+                    StatePill(item: item)
+                }
                 Text(item.desc ?? (item.kind == .app ? "An app" : "A command-line tool"))
                     .font(.system(size: 12))
                     .foregroundStyle(Theme.secondaryText)
@@ -81,8 +87,6 @@ struct ItemCard: View {
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer(minLength: 8)
-            StatePill(item: item)
         }
         .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
         .card(padding: 14)
