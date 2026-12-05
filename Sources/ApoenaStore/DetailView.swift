@@ -58,6 +58,7 @@ private struct DetailPage: View {
             .padding(24)
             .frame(maxWidth: 760)
             .frame(maxWidth: .infinity)
+            .animation(Motion.layout(reduced: reduceMotion), value: layoutKey)
         }
         .navigationTitle(item.name)
         .sheet(isPresented: $confirmingInstall) {
@@ -79,6 +80,11 @@ private struct DetailPage: View {
         } message: {
             Text("brew removes it; its settings stay until you reinstall or zap it.")
         }
+    }
+
+    /// What opens or closes a gap on the page: the activity card, What's new, the primary action.
+    private var layoutKey: [Bool] {
+        [model.activities[item.id] != nil, item.isOutdated, item.isInstalled]
     }
 
     // MARK: Hero
@@ -226,7 +232,7 @@ private struct DetailPage: View {
         }
         .card()
         .transition(.opacity)
-        .animation(Motion.animation(reduced: reduceMotion), value: activity.finished)
+        .animation(Motion.fade(), value: activity.finished)
     }
 
     private func logExpanded(_ activity: StoreModel.Activity) -> Binding<Bool> {
