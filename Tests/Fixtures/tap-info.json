@@ -1,0 +1,35 @@
+[
+  {
+    "name": "jcalixte/tap",
+    "user": "jcalixte",
+    "repo": "tap",
+    "repository": "tap",
+    "path": "/opt/homebrew/Library/Taps/jcalixte/homebrew-tap",
+    "installed": true,
+    "official": false,
+    "trusted": true,
+    "formula_names": [
+      "jcalixte/tap/printboard",
+      "jcalixte/tap/tinyimg"
+    ],
+    "cask_tokens": [
+      "jcalixte/tap/cran",
+      "jcalixte/tap/starkit"
+    ],
+    "formula_files": [
+      "/opt/homebrew/Library/Taps/jcalixte/homebrew-tap/Formula/printboard.rb",
+      "/opt/homebrew/Library/Taps/jcalixte/homebrew-tap/Formula/tinyimg.rb"
+    ],
+    "cask_files": [
+      "/opt/homebrew/Library/Taps/jcalixte/homebrew-tap/Casks/cran.rb",
+      "/opt/homebrew/Library/Taps/jcalixte/homebrew-tap/Casks/starkit.rb"
+    ],
+    "command_files": [],
+    "remote": "https://github.com/jcalixte/homebrew-tap",
+    "custom_remote": false,
+    "private": false,
+    "HEAD": "3a87a287078f7d3ae007d2cc729f9c1c94133620",
+    "last_commit": "5 days ago",
+    "branch": "main"
+  }
+]

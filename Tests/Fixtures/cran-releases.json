@@ -1,0 +1,42 @@
+[
+  {
+    "tag_name": "v1.2.0",
+    "name": "Cran 1.2.0",
+    "body": "## What changed\n\n- say \"them\" when macOS still holds both chords\n- drop em dashes from the Start at Login messages\n- follow the pointer to another screen\n\nSigned with a Developer ID, notarized and stapled.\n\n**Full Changelog**: https://github.com/jcalixte/cran/compare/v1.1.0...v1.2.0\n",
+    "published_at": "2026-11-30T20:30:34Z",
+    "draft": false,
+    "prerelease": false
+  },
+  {
+    "tag_name": "v1.1.0",
+    "name": "Cran 1.1.0",
+    "body": "## What changed\n\n- draw the \u2715 white on a dark disc so it reads on any picture\n- headline the percent saved and fit the picture's corners\n- bump Info.plist, commit and push it when it lags the version\n\nSigned with a Developer ID, notarized and stapled.\n\n**Full Changelog**: https://github.com/jcalixte/cran/compare/v1.0.1...v1.1.0\n",
+    "published_at": "2026-11-28T13:48:11Z",
+    "draft": false,
+    "prerelease": false
+  },
+  {
+    "tag_name": "v1.0.1",
+    "name": "Cran 1.0.1",
+    "body": "## What changed\n\n- write the raw capture under a name without a leading dot\n- give the Thumbnail a glass background\n- press the picture into the glass on click\n\nSigned with a Developer ID, notarized and stapled.\n\n**Full Changelog**: https://github.com/jcalixte/cran/compare/v1.0.0...v1.0.1\n",
+    "published_at": "2026-11-28T13:33:43Z",
+    "draft": false,
+    "prerelease": false
+  },
+  {
+    "tag_name": "v1.0.0",
+    "name": "Cran 1.0.0",
+    "body": "## What changed\n\n- give Cran.app its own icon instead of the blank one\n- quit when another Cran is already running\n\nSigned with a Developer ID, notarized and stapled.\n\n**Full Changelog**: https://github.com/jcalixte/cran/compare/v0.1.0...v1.0.0\n",
+    "published_at": "2026-11-28T13:07:39Z",
+    "draft": false,
+    "prerelease": false
+  },
+  {
+    "tag_name": "v0.1.0",
+    "name": "Cran 0.1.0",
+    "body": "## What changed\n\n- the pure rules behind Compression, Image names, expiry and the Thumbnail stack\n- capture with \u2318\u21e73 and \u2318\u21e74, compress, and drag the Thumbnail into any input\n- skip the lossless pass after a palette, 40 % faster for 3 % of the bytes\n- rise in, slide the stack and fade out\n- share Starkit's notary profile, and print Apple's reason when it fails\n\nSigned with a Developer ID, notarized and stapled.\n",
+    "published_at": "2026-11-28T12:54:07Z",
+    "draft": false,
+    "prerelease": false
+  }
+]

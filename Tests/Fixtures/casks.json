@@ -1,0 +1,176 @@
+{
+  "formulae": [],
+  "casks": [
+    {
+      "token": "cran",
+      "full_token": "jcalixte/tap/cran",
+      "old_tokens": [],
+      "tap": "jcalixte/tap",
+      "name": [
+        "Cran"
+      ],
+      "desc": "Keyboard-driven screenshots, compressed before they are handed over",
+      "homepage": "https://github.com/jcalixte/cran",
+      "url": "https://github.com/jcalixte/cran/releases/download/v1.2.0/Cran-1.2.0.zip",
+      "url_specs": {},
+      "version": "1.2.0",
+      "autobump": true,
+      "no_autobump_message": null,
+      "skip_livecheck": false,
+      "installed": "1.2.0",
+      "installed_time": 1796067225,
+      "bundle_version": "5",
+      "bundle_short_version": "1.2.0",
+      "pinned": false,
+      "pinned_version": null,
+      "outdated": false,
+      "sha256": "a0b3f75691096c5bdc495a6bcf6a9a48ffdfe0c8b30f4a3f8a1bce4445e108e5",
+      "artifacts": [
+        {
+          "uninstall": [
+            {
+              "quit": "dev.apoena.cran",
+              "login_item": "Cran"
+            }
+          ]
+        },
+        {
+          "app": [
+            "Cran.app"
+          ],
+          "target": "/Applications/Cran.app"
+        },
+        {
+          "zap": [
+            {
+              "trash": [
+                "~/Library/Caches/dev.apoena.cran",
+                "~/Library/Preferences/dev.apoena.cran.plist"
+              ]
+            }
+          ]
+        }
+      ],
+      "caveats": "Cran answers ⌘⇧3 and ⌘⇧4, so macOS must stop answering them first:\n  System Settings → Keyboard → Keyboard Shortcuts → Screenshots,\n  untick \"Save picture of screen as a file\" and \"Save picture of selected area as a file\".\n\nThe first Capture asks for Screen Recording. Grant it, then quit and reopen Cran.\n",
+      "caveats_rosetta": null,
+      "depends_on": {
+        "formula": [
+          "pngquant",
+          "oxipng"
+        ],
+        "macos": {
+          ">=": [
+            "14"
+          ]
+        }
+      },
+      "conflicts_with": null,
+      "container": null,
+      "rename": [],
+      "auto_updates": null,
+      "deprecated": false,
+      "deprecation_date": null,
+      "deprecation_reason": null,
+      "deprecation_replacement_formula": null,
+      "deprecation_replacement_cask": null,
+      "deprecate_args": null,
+      "disabled": false,
+      "disable_date": null,
+      "disable_reason": null,
+      "disable_replacement_formula": null,
+      "disable_replacement_cask": null,
+      "disable_args": null,
+      "tap_git_head": "3a87a287078f7d3ae007d2cc729f9c1c94133620",
+      "languages": [],
+      "ruby_source_path": "Casks/cran.rb",
+      "ruby_source_checksum": {
+        "sha256": "c6ddf7c950ac2b2c025c7aeace11b04523c1ab2f11d8dfe2466a8ba74934027b"
+      }
+    },
+    {
+      "token": "starkit",
+      "full_token": "jcalixte/tap/starkit",
+      "old_tokens": [],
+      "tap": "jcalixte/tap",
+      "name": [
+        "Starkit"
+      ],
+      "desc": "Keyboard-summoned launcher for personal automations, written in Gleam",
+      "homepage": "https://github.com/jcalixte/starkit",
+      "url": "https://github.com/jcalixte/starkit/releases/download/v0.4.0/Starkit-0.4.0.zip",
+      "url_specs": {},
+      "version": "0.4.0",
+      "autobump": true,
+      "no_autobump_message": null,
+      "skip_livecheck": false,
+      "installed": "0.4.0",
+      "installed_time": 1789739045,
+      "bundle_version": "5",
+      "bundle_short_version": "0.4.0",
+      "pinned": false,
+      "pinned_version": null,
+      "outdated": false,
+      "sha256": "06b5fc65ad0c1ec7335696cab48951e51720da7d75fd138f1861c06fd1701be9",
+      "artifacts": [
+        {
+          "uninstall": [
+            {
+              "quit": "dev.apoena.starkit",
+              "login_item": "Starkit"
+            }
+          ]
+        },
+        {
+          "app": [
+            "Starkit.app"
+          ],
+          "target": "/Applications/Starkit.app"
+        },
+        {
+          "zap": [
+            {
+              "trash": [
+                "~/Library/Caches/dev.apoena.starkit",
+                "~/Library/Preferences/dev.apoena.starkit.plist"
+              ]
+            }
+          ]
+        }
+      ],
+      "caveats": "Starkit borrows `gleam` and `bun` from your login shell's PATH. `gleam` came with this cask;\ninstall bun if you have not already:\n  brew install bun     # or the installer from bun.sh\n\nFirst launch seeds ~/.starkit, builds the Scripts, and turns on Start at Login. The first build\nresolves dependencies, so it is slow — the menu bar item says so while it runs.\n\n⌃⌘K summons the bar. Quit Script Kit first: whichever app registers the chord first keeps it,\nand the loser fails silently. Paste asks for Accessibility the first time a Script uses it.\n",
+      "caveats_rosetta": null,
+      "depends_on": {
+        "formula": [
+          "gleam"
+        ],
+        "macos": {
+          ">=": [
+            "14"
+          ]
+        }
+      },
+      "conflicts_with": null,
+      "container": null,
+      "rename": [],
+      "auto_updates": null,
+      "deprecated": false,
+      "deprecation_date": null,
+      "deprecation_reason": null,
+      "deprecation_replacement_formula": null,
+      "deprecation_replacement_cask": null,
+      "deprecate_args": null,
+      "disabled": false,
+      "disable_date": null,
+      "disable_reason": null,
+      "disable_replacement_formula": null,
+      "disable_replacement_cask": null,
+      "disable_args": null,
+      "tap_git_head": "3a87a287078f7d3ae007d2cc729f9c1c94133620",
+      "languages": [],
+      "ruby_source_path": "Casks/starkit.rb",
+      "ruby_source_checksum": {
+        "sha256": "0c31468da3872a7b9fb1edd6aee9309f6a602f6a5e25f40489c731b730f32a7c"
+      }
+    }
+  ]
+}
