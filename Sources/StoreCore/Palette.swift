@@ -20,6 +20,15 @@ public struct RGB: Hashable, Sendable {
         )
     }
 
+    /// This colour at `opacity` over `base`, as a wash or tint is drawn.
+    public func over(_ base: RGB, opacity: Double) -> RGB {
+        RGB(
+            red: red * opacity + base.red * (1 - opacity),
+            green: green * opacity + base.green * (1 - opacity),
+            blue: blue * opacity + base.blue * (1 - opacity)
+        )
+    }
+
     /// WCAG 2.x relative luminance.
     public var luminance: Double {
         func linear(_ channel: Double) -> Double {
@@ -75,9 +84,19 @@ public struct Palette: Sendable {
         shadow: RGB(hex: 0x0B0E12)
     )
 
+    /// Opacities the app draws its washes with (pills, code boxes, the soft buttons).
+    public static let accentWashOpacity = 0.12
+    public static let neutralWashOpacity = 0.06
+
+    public var accentWash: RGB { accent.over(card, opacity: Self.accentWashOpacity) }
+    public var neutralWash: RGB { text.over(card, opacity: Self.neutralWashOpacity) }
+
     /// Every (foreground, background) pair the UI draws text with.
     public var textPairs: [(name: String, foreground: RGB, background: RGB)] {
         [
+            ("accentText on accentWash", accentText, accentWash),
+            ("secondaryText on neutralWash", secondaryText, neutralWash),
+            ("text on neutralWash", text, neutralWash),
             ("text on background", text, background),
             ("text on card", text, card),
             ("secondaryText on background", secondaryText, background),

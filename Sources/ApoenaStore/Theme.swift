@@ -14,8 +14,8 @@ enum Theme {
     static let onAccent = color(\.onAccent)
     static let separator = color(\.separator, opacity: 0.08)
     static let shadow = color(\.shadow, opacity: 0.10)
-    static let accentWash = color(\.accent, opacity: 0.12)
-    static let neutralWash = color(\.text, opacity: 0.06)
+    static let accentWash = color(\.accent, opacity: Palette.accentWashOpacity)
+    static let neutralWash = color(\.text, opacity: Palette.neutralWashOpacity)
 
     static func color(_ token: KeyPath<Palette, RGB>, opacity: Double = 1) -> Color {
         Color(
